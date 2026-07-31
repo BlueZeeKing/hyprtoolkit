@@ -15,7 +15,6 @@
 using namespace Hyprtoolkit;
 using namespace Hyprgraphics;
 
-constexpr double BUTTON_PAD = 7;
 // of the font size, in points, so the icon is about as big as the text would be
 constexpr float   ICON_SCALE = 1.4F;
 
@@ -88,7 +87,7 @@ CButtonElement::CButtonElement(const SButtonData& data) : IElement(), m_impl(mak
         true);
     m_impl->label->setPositionFlag(HT_POSITION_FLAG_VCENTER, true);
 
-    m_impl->label->setMargin(BUTTON_PAD);
+    m_impl->label->setMargin(data.padding);
     m_impl->updateContent();
 
     impl->m_externalEvents.mouseEnter.listenStatic([this](const Vector2D& pos) {
@@ -132,7 +131,7 @@ void SButtonImpl::updateContent() {
     background->removeChild(label);
 
     // the padding is taken from the box
-    const double SIZE  = std::round(data.fontSize.ptSize() * ICON_SCALE) + (BUTTON_PAD * 2);
+    const double SIZE  = std::round(data.fontSize.ptSize() * ICON_SCALE) + (data.padding * 2);
     const float  ALPHA = data.enabled ? 1.F : 0.5F;
 
     if (image) {
@@ -148,7 +147,7 @@ void SButtonImpl::updateContent() {
                 ->commence();
     image->setPositionMode(IElement::HT_POSITION_ABSOLUTE);
     image->setPositionFlag(IElement::HT_POSITION_FLAG_CENTER, true);
-    image->setMargin(BUTTON_PAD);
+    image->setMargin(data.padding);
     background->addChild(image);
 }
 
@@ -215,6 +214,7 @@ void CButtonElement::replaceData(const SButtonData& data) {
         ->align(data.alignText)
         ->noEllipsize(!data.ellipsize)
         ->commence();
+    m_impl->label->setMargin(data.padding);
 
     m_impl->label->setPositionFlag(HT_POSITION_FLAG_ALL, false);
     m_impl->label->setPositionFlag(
