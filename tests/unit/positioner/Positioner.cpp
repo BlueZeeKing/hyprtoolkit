@@ -17,6 +17,8 @@ using namespace Hyprtoolkit;
 using namespace Hyprutils::Math;
 
 TEST(Positioner, main) {
+    Tests::Tricks::createBackendSupport();
+
     auto root = CNullBuilder::begin()->size({CDynamicSize::HT_SIZE_ABSOLUTE, CDynamicSize::HT_SIZE_ABSOLUTE, {1000, 1000}})->commence();
     root->setMargin(4);
     auto rowLayoutMain = CRowLayoutBuilder::begin()->size({CDynamicSize::HT_SIZE_PERCENT, CDynamicSize::HT_SIZE_PERCENT, {1, 1}})->gap(10)->commence();
@@ -83,6 +85,8 @@ TEST(Positioner, measure) {
 }
 
 TEST(Positioner, layoutAlign) {
+    Tests::Tricks::createBackendSupport();
+
     const auto BOX    = [] { return CNullBuilder::begin()->size({CDynamicSize::HT_SIZE_ABSOLUTE, CDynamicSize::HT_SIZE_ABSOLUTE, {10, 20}})->commence(); };
     const auto row    = CRowLayoutBuilder::begin()->commence();
     const auto column = CColumnLayoutBuilder::begin()->commence();
@@ -118,6 +122,8 @@ TEST(Positioner, layoutAlign) {
 }
 
 TEST(Positioner, layoutJustify) {
+    Tests::Tricks::createBackendSupport();
+
     const auto row = CRowLayoutBuilder::begin()->gap(5)->commence();
 
     for (size_t i = 0; i < 3; ++i) {
@@ -158,6 +164,8 @@ TEST(Positioner, layoutJustify) {
 }
 
 TEST(Positioner, align) {
+    Tests::Tricks::createBackendSupport();
+
     auto root  = CNullBuilder::begin()->size({CDynamicSize::HT_SIZE_ABSOLUTE, CDynamicSize::HT_SIZE_ABSOLUTE, {1000, 1000}})->commence();
     auto child = CNullBuilder::begin()->size({CDynamicSize::HT_SIZE_ABSOLUTE, CDynamicSize::HT_SIZE_ABSOLUTE, {10, 10}})->commence();
     child->setPositionMode(IElement::HT_POSITION_ABSOLUTE);
@@ -218,6 +226,8 @@ TEST(Positioner, align) {
 
 // fixed-size sibling + setGrow sibling should split parent height: fixed gets its size, grow gets the rest
 TEST(Positioner, columnLayoutGrowFillsRemaining) {
+    Tests::Tricks::createBackendSupport();
+
     auto root = CNullBuilder::begin()->size({CDynamicSize::HT_SIZE_ABSOLUTE, CDynamicSize::HT_SIZE_ABSOLUTE, {1000, 1000}})->commence();
 
     auto col = CColumnLayoutBuilder::begin()->size({CDynamicSize::HT_SIZE_PERCENT, CDynamicSize::HT_SIZE_PERCENT, {1, 1}})->gap(0)->commence();
@@ -239,6 +249,8 @@ TEST(Positioner, columnLayoutGrowFillsRemaining) {
 }
 
 TEST(Positioner, rowLayoutGrowFillsRemaining) {
+    Tests::Tricks::createBackendSupport();
+
     auto root = CNullBuilder::begin()->size({CDynamicSize::HT_SIZE_ABSOLUTE, CDynamicSize::HT_SIZE_ABSOLUTE, {1000, 1000}})->commence();
 
     auto row = CRowLayoutBuilder::begin()->size({CDynamicSize::HT_SIZE_PERCENT, CDynamicSize::HT_SIZE_PERCENT, {1, 1}})->gap(0)->commence();
@@ -263,6 +275,8 @@ TEST(Positioner, rowLayoutGrowFillsRemaining) {
 // shrinking earlier siblings. before the fix, sizes[j] -= needs - sizes[j]
 // could wrap to ~2^64 and the layout would explode.
 TEST(Positioner, rowLayoutOverflowShrinkDoesNotUnderflow) {
+    Tests::Tricks::createBackendSupport();
+
     auto root = CNullBuilder::begin()->size({CDynamicSize::HT_SIZE_ABSOLUTE, CDynamicSize::HT_SIZE_ABSOLUTE, {200, 100}})->commence();
 
     auto row = CRowLayoutBuilder::begin()->size({CDynamicSize::HT_SIZE_PERCENT, CDynamicSize::HT_SIZE_PERCENT, {1, 1}})->gap(0)->commence();
