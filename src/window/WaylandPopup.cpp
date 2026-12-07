@@ -3,6 +3,7 @@
 #include "WaylandLayer.hpp"
 
 #include <hyprtoolkit/element/Null.hpp>
+#include <hyprutils/math/Vector2D.hpp>
 
 #include "../element/Element.hpp"
 #include "../core/platforms/WaylandPlatform.hpp"
@@ -20,6 +21,7 @@ using namespace Hyprutils::Math;
 
 CWaylandPopup::CWaylandPopup(const SWindowCreationData& data, SP<IWaylandWindow> window) : m_parent(window), m_creationData(data) {
     m_rootElement = CNullBuilder::begin()->commence();
+    m_fractionalScale = window->m_fractionalScale;
 }
 
 CWaylandPopup::~CWaylandPopup() {
@@ -76,7 +78,8 @@ void CWaylandPopup::open() {
     }
 
     m_wlPopupState.xdgPositioner->sendSetGravity(XDG_POSITIONER_GRAVITY_BOTTOM_RIGHT);
-    m_wlPopupState.xdgPositioner->sendSetSize(m_creationData.preferredSize.value_or(Vector2D{200, 200}).x, m_creationData.preferredSize.value_or(Vector2D{200, 200}).y);
+    auto preferredSize = m_creationData.preferredSize.value_or(m_rootElement->preferredSize(Vector2D{0, 0}).value_or(Vector2D{200, 200}));
+    m_wlPopupState.xdgPositioner->sendSetSize(preferredSize.x, preferredSize.y);
     m_wlPopupState.xdgPositioner->sendSetConstraintAdjustment(sc<xdgPositionerConstraintAdjustment>(constraints));
 
     m_wlPopupState.xdgPopup = makeShared<CCXdgPopup>(m_waylandState.xdgSurface->sendGetPopup(m_parent->m_waylandState.xdgSurface.get(), m_wlPopupState.xdgPositioner.get()));
