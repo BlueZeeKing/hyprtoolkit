@@ -67,7 +67,7 @@ void CWaylandPopup::open() {
 
     if (m_creationData.anchorBox) {
         const auto& BOX  = *m_creationData.anchorBox;
-        const bool  SIDE = m_creationData.placement == POPUP_PLACEMENT_SIDE;
+        const bool  SIDE = m_creationData.placement == HT_POPUP_PLACEMENT_SIDE;
 
         m_wlPopupState.xdgPositioner->sendSetAnchorRect(BOX.x, BOX.y, std::max(1.0, BOX.w), std::max(1.0, BOX.h));
         m_wlPopupState.xdgPositioner->sendSetAnchor(SIDE ? XDG_POSITIONER_ANCHOR_TOP_RIGHT : XDG_POSITIONER_ANCHOR_BOTTOM_LEFT);

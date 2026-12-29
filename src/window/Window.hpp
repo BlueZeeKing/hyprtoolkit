@@ -26,7 +26,7 @@ namespace Hyprtoolkit {
 
         // instead of pos: open next to this box
         std::optional<Hyprutils::Math::CBox> anchorBox;
-        ePopupPlacement                      placement = POPUP_PLACEMENT_BELOW;
+        ePopupPlacement                      placement = HT_POPUP_PLACEMENT_BELOW;
 
         // layers
         uint32_t                  layer         = 0;

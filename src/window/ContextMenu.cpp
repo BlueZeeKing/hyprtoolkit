@@ -375,7 +375,7 @@ void CContextMenu::openSubmenu(size_t index) {
             m_impl->list->highlight(std::nullopt);
     });
 
-    m_impl->submenu->openPopup(m_impl->popup, SWindowCreationData{.anchorBox = BOX, .placement = POPUP_PLACEMENT_SIDE});
+    m_impl->submenu->openPopup(m_impl->popup, SWindowCreationData{.anchorBox = BOX, .placement = HT_POPUP_PLACEMENT_SIDE});
 
     if (!m_impl->submenu->isOpen())
         return;

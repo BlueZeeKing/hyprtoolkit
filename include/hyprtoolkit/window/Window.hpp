@@ -64,9 +64,9 @@ namespace Hyprtoolkit {
 
     enum ePopupPlacement : uint8_t {
         // below, or above if there's no room below. e.g. a dropdown
-        POPUP_PLACEMENT_BELOW = 0,
+        HT_POPUP_PLACEMENT_BELOW = 0,
         // to the right, top-aligned, or to the left if there's no room. e.g. a submenu
-        POPUP_PLACEMENT_SIDE,
+        HT_POPUP_PLACEMENT_SIDE,
     };
 
     class CWindowBuilder {
