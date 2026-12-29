@@ -113,6 +113,7 @@ namespace Hyprtoolkit {
         Hyprutils::Memory::CSharedPointer<CWindowBuilder> pos(const Hyprutils::Math::Vector2D&);
         Hyprutils::Memory::CSharedPointer<CWindowBuilder> anchorBox(const Hyprutils::Math::CBox&);
         Hyprutils::Memory::CSharedPointer<CWindowBuilder> placement(ePopupPlacement);
+        Hyprutils::Memory::CSharedPointer<CWindowBuilder> gravity(uint32_t);
 
         Hyprutils::Memory::CSharedPointer<IWindow>        commence();
 

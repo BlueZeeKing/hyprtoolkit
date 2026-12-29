@@ -81,7 +81,7 @@ void CWaylandPopup::open() {
         m_wlPopupState.xdgPositioner->sendSetAnchor(sc<xdgPositionerAnchor>(m_creationData.anchor));
     }
 
-    m_wlPopupState.xdgPositioner->sendSetGravity(XDG_POSITIONER_GRAVITY_BOTTOM_RIGHT);
+    m_wlPopupState.xdgPositioner->sendSetGravity(sc<xdgPositionerGravity>(m_creationData.gravity));
     auto preferredSize = m_creationData.preferredSize.value_or(m_rootElement->preferredSize(Vector2D{0, 0}).value_or(Vector2D{200, 200}));
     m_wlPopupState.xdgPositioner->sendSetSize(preferredSize.x, preferredSize.y);
     m_wlPopupState.xdgPositioner->sendSetConstraintAdjustment(sc<xdgPositionerConstraintAdjustment>(constraints));

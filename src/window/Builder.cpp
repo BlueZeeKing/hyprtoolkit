@@ -1,6 +1,7 @@
 #include "Window.hpp"
 #include "../core/InternalBackend.hpp"
 #include "../core/BackendContext.hpp"
+#include <cstdint>
 #include <hyprtoolkit/core/Output.hpp>
 #include "ToolkitWindow.hpp"
 
@@ -120,6 +121,11 @@ SP<CWindowBuilder> CWindowBuilder::anchorBox(const Hyprutils::Math::CBox& x) {
 
 SP<CWindowBuilder> CWindowBuilder::placement(ePopupPlacement x) {
     m_data->placement = x;
+    return m_self.lock();
+}
+
+SP<CWindowBuilder> CWindowBuilder::gravity(uint32_t x) {
+    m_data->gravity = x;
     return m_self.lock();
 }
 
