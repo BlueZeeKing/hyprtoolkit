@@ -113,6 +113,16 @@ SP<CWindowBuilder> CWindowBuilder::serverSideDecorations(bool x) {
     return m_self.lock();
 }
 
+SP<CWindowBuilder> CWindowBuilder::anchorBox(const Hyprutils::Math::CBox& x) {
+    m_data->anchorBox = x;
+    return m_self.lock();
+}
+
+SP<CWindowBuilder> CWindowBuilder::placement(ePopupPlacement x) {
+    m_data->placement = x;
+    return m_self.lock();
+}
+
 SP<IWindow> CWindowBuilder::commence() {
     switch (m_data->type) {
         case HT_WINDOW_POPUP:

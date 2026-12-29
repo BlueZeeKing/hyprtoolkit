@@ -1,5 +1,6 @@
 #pragma once
 
+#include <hyprutils/math/Box.hpp>
 #include <hyprutils/memory/SharedPtr.hpp>
 #include <hyprutils/signal/Signal.hpp>
 #include <hyprutils/math/Vector2D.hpp>
@@ -61,6 +62,13 @@ namespace Hyprtoolkit {
         HT_LAYER_KEYBOARD_ON_DEMAND = 2,
     };
 
+    enum ePopupPlacement : uint8_t {
+        // below, or above if there's no room below. e.g. a dropdown
+        POPUP_PLACEMENT_BELOW = 0,
+        // to the right, top-aligned, or to the left if there's no room. e.g. a submenu
+        POPUP_PLACEMENT_SIDE,
+    };
+
     class CWindowBuilder {
       public:
         ~CWindowBuilder() = default;
@@ -103,6 +111,8 @@ namespace Hyprtoolkit {
         // required for HT_WINDOW_POPUP. For HT_WINDOW_TOPLEVEL, optional: it's a child of that one, e.g. a dialog
         Hyprutils::Memory::CSharedPointer<CWindowBuilder> parent(const Hyprutils::Memory::CSharedPointer<IWindow>& parent);
         Hyprutils::Memory::CSharedPointer<CWindowBuilder> pos(const Hyprutils::Math::Vector2D&);
+        Hyprutils::Memory::CSharedPointer<CWindowBuilder> anchorBox(const Hyprutils::Math::CBox&);
+        Hyprutils::Memory::CSharedPointer<CWindowBuilder> placement(ePopupPlacement);
 
         Hyprutils::Memory::CSharedPointer<IWindow>        commence();
 
