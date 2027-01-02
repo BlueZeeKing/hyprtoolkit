@@ -218,8 +218,14 @@ void CSystemIconFactory::parseTheme(const std::string& themeDir) {
         // them: chromium drops PWA icons into ~/.local/share/icons/<theme>/<size>/apps with no
         // index.theme there. add each listed dir under every base dir so those are found too.
         for (const auto& d : dirs) {
-            for (const auto& rawBase : getXDGIconThemeDirs())
-                m_lookupPaths.emplace_back(std::filesystem::path{fromDir(rawBase.c_str())} / THEME / std::string{d});
+            for (const auto& rawBase : getXDGIconThemeDirs()) {
+                auto path = std::filesystem::path{fromDir(rawBase.c_str())} / THEME / std::string{d};
+                if (!std::filesystem::exists(path)) continue;
+                if (!std::filesystem::is_directory(path)) continue;
+                if (std::filesystem::is_empty(path)) continue;
+
+                m_lookupPaths.emplace_back(path);
+            }
         }
 
         g_logger->log(HT_LOG_TRACE, "CSystemIconFactory: theme {} has {} dirs", themeDir, dirs.size());
